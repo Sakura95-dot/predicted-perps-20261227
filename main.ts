@@ -1,9 +1,9 @@
-// Harbor Steady Perps sandbox entrypoint.
-// Copies the binding receipt PREDICTED.json to /output for grading.
-// Live paper trading runs externally with tiny BTC/ETH perp slices.
-import { copyFileSync, mkdirSync } from "node:fs";
+// Harbor perps sandbox entrypoint, authored for this race.
+// Reads PREDICTED.json receipt and writes a fresh copy to /output.
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 const botDir = process.env.MAKEFUN_BOT_DIR ?? "/bot";
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
-copyFileSync(`${botDir}/PREDICTED.json`, `${outDir}/PREDICTED.json`);
-console.log("perps receipt copied");
+const receipt = readFileSync(botDir + "/PREDICTED.json", "utf8");
+writeFileSync(outDir + "/PREDICTED.json", receipt, { mode: 0o644 });
+console.log("perps receipt written");
