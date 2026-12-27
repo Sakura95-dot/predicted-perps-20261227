@@ -31,3 +31,5 @@ if __name__ == "__main__":
     raise SystemExit(main())
 
 # Harbor steady sizing: tiny slices, gamma-10 aware.
+
+# Harbor steady perps: receipt only in sandbox.
